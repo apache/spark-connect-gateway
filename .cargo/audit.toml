@@ -34,4 +34,11 @@ ignore = [
     # private-key use is test-only. Tracked by SPARK-60591, which also lists
     # the conditions for removing this entry.
     "RUSTSEC-2026-0387",
+
+    # RUSTSEC-2026-0600, kube-client: the openssl-tls feature trusts OpenSSL's
+    # default CA store in addition to the configured cluster CA. The gateway
+    # is not affected: it uses kube's rustls-tls feature, not openssl-tls. The
+    # fix (kube 4.2.1) is held back by the dependency freeze for 0.1.0.
+    # Tracked by SPARK-62427; remove this entry when kube is upgraded.
+    "RUSTSEC-2026-0600",
 ]
