@@ -41,4 +41,13 @@ ignore = [
     # fix (kube 4.2.1) is held back by the dependency freeze for 0.1.0.
     # Tracked by SPARK-62427; remove this entry when kube is upgraded.
     "RUSTSEC-2026-0600",
+
+    # RUSTSEC-2026-0620, curve25519-dalek 4: wrong scalar multiplication
+    # results in the AVX-512 backend. The gateway is not affected: version 4
+    # selects that backend only when built with a nightly compiler, and the
+    # gateway is built with the stable toolchain in rust-toolchain.toml. The
+    # fix (5.1.0) comes through ed25519-dalek 3 with jsonwebtoken 12, which the
+    # dependency freeze for 0.1.0 holds back. Tracked by SPARK-62695, which
+    # also lists the conditions for removing this entry.
+    "RUSTSEC-2026-0620",
 ]
